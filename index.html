@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моё Резюме</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#fcb1bc"> 
+    <link rel="touch-icon" href="/icon-192.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-status-bar-style" content="black">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="container">
+            <div class="nav-content">
+                <ul class="nav-menu">
+                    <li><a href="#about">О себе</a></li>
+                    <li><a href="#skills">Навыки</a></li>
+                    <li><a href="#education">Образование</a></li>
+                    <li><a href="#project">Мой проект</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+                <button class="mobile-menu-toggle" aria-label="Меню">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1 class="hero-title">Варвара</h1>
+            <p class="hero-subtitle">Веб-разработчик</p>
+        </div>
+    </header>
+
+    <main>
+        <section id="about" class="section section-white">
+            <div class="container">
+                <h2 class="section-title">ОБО МНЕ</h2>
+                <article>
+                    <p class="section-text">Привет! Я веб-разработчик с опытом создания современных и интерактивных веб-сайтов. 
+                    Увлекаюсь разработкой, изучаю новые технологии и постоянно совершенствую свои навыки. 
+                    Создаю качественные решения с вниманием к деталям и пользовательскому опыту.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="skills" class="section section-pink">
+            <div class="container">
+                <h2 class="section-title">МОИ НАВЫКИ И ТЕХНОЛОГИИ</h2>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <h3>HTML5 / CSS3</h3>
+                        <p>Семантическая верстка, адаптивный дизайн, современные CSS-технологии</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>JavaScript</h3>
+                        <p>ES6+, асинхронное программирование, работа с DOM и API</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Python</h3>
+                        <p>Разработка приложений, работа с библиотеками, автоматизация задач</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>PHP</h3>
+                        <p>Backend разработка, работа с базами данных, создание веб-приложений</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="section section-white">
+            <div class="container">
+                <h2 class="section-title">ОБРАЗОВАНИЕ</h2>
+                <article class="education-item">
+                    <h3>Нижневартовский Социально-гуманитарный колледж</h3>
+                    <p class="date">2022 - 2026</p>
+                    <p>Специальность: Иформационные системы и веб-программирование</p>
+                    <p>Изучение основ программирования, алгоритмов, баз данных и веб-технологий.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="project" class="section section-pink">
+            <div class="container">
+                <h2 class="section-title">МОЙ ПРОЕКТ</h2>
+                <article class="project-card">
+                    <h3>Sweet Home Bakery</h3>
+                    <p>Это веб-сайт, разработанный для домашнего кондитера с использованием современных технологий. 
+                    Проект демонстрирует мои навыки в области веб-разработки и дизайна. 
+                    Сайт включает в себе 4 страницы: главная, информация о кондитере, меню и форма для заказа.</p>
+                    <a href="http://f1187430.xsph.ru/" class="btn" target="_blank" rel="noopener noreferrer">Перейти</a>
+                </article>
+            </div>
+        </section>
+
+        <section id="contact" class="section section-blue">
+            <div class="container">
+                <h2 class="section-title">КАК СО МНОЙ СВЯЗАТЬСЯ</h2>
+                <article class="contact-info">
+                    <p><strong>Email:</strong> varvara@gmail.com</p>
+                    <p><strong>Телефон:</strong> +7 (999) 123-45-67</p>
+                    <p><strong>Город:</strong> Нижневартовск</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <ul class="footer-menu">
+                    <li><a href="#about">О себе</a></li>
+                    <li><a href="#skills">Навыки</a></li>
+                    <li><a href="#education">Образование</a></li>
+                    <li><a href="#project">Мой проект</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </div>
+            <p class="footer-copyright">&copy; 2025 Варвара. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+            navigator.serviceWorker.register('/sw.js')
+                .then(reg => console.log('SW registered:', reg))
+                .catch(err => console.log('SW registration failed:', err));
+            });
+        }
+    </script>
+
+    <button id="install-button" class="btn" style="display: none;">Установить PWA</button>
+    <script>
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('install-button').style.display = 'block';
+        });
+
+        document.getElementById('install-button').addEventListener('click', () => {
+            if (deferredPrompt) {
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then((choice) => {
+                if (choice.outcome === 'accepted') {
+                console.log('PWA installed');
+                }
+                deferredPrompt = null;
+            });
+            }
+        });
+    </script>
+</body>
+</html>
+
